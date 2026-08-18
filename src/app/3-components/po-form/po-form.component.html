@@ -1,0 +1,456 @@
+<div class="max-w-3xl mx-auto p-4 bg-white min-h-screen">
+  
+  <div *ngIf="isSubmitted" class="flex flex-col items-center justify-center h-64 text-center mt-10 p-8 border border-green-200 bg-green-50 rounded-lg">
+    <h2 class="text-2xl font-bold text-green-700 mb-2">Order Received</h2>
+    <p class="text-green-600 text-lg">Thank you, we will be in contact with you shortly.</p>
+  </div>
+
+  <div *ngIf="!isSubmitted">
+    
+    <div class="text-center mb-8 border-b pb-4">
+      <img src="logo/logo.png" alt="Brand Logo" class="mx-auto mb-4 object-contain h-16">
+      <h1 class="text-2xl font-bold text-gray-800">Parlour's Purchase Order Form</h1>
+    </div>
+
+    
+
+    <div class="mb-8">
+      <h2 class="text-2xl font-bold mb-4 text-gray-800 border-b-2 border-[#294337] inline-block pb-1">Select Products & Quantities</h2>
+      
+      <div class="mb-8 border border-[#294337] rounded-lg overflow-hidden shadow-sm bg-gray-50">
+        
+        <div class="p-4 bg-[#294337] text-white flex justify-between items-center cursor-pointer hover:bg-[#1e3229] transition-colors"
+             (click)="isGuidelinesOpen = !isGuidelinesOpen">
+          <h3 class="font-bold text-lg tracking-wide uppercase">How to place your order</h3>
+          <div class="transform transition-transform duration-300" [ngClass]="{'rotate-180': isGuidelinesOpen}">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </div>
+        </div>
+
+        <div *ngIf="isGuidelinesOpen" class="p-6 bg-white text-gray-700 text-sm border-t border-[#294337]">
+          
+          <div class="text-center mb-8">
+            <h4 class="text-xl font-bold text-[#294337] mb-2 tracking-widest uppercase">Welcome to the PALOMO®</h4>
+            <p class="mb-2">Thank you for the opportunity to be part of the PALOMO® experience.</p>
+            <p class="mb-4 italic text-gray-500">Each pair of PALOMO® shoes is crafted with intention, tradition, and attention to detail — designed to stand the test of time.</p>
+            <p class="leading-relaxed">This guide will walk you step by step through the Purchase Order process, ensuring a smooth and accurate ordering experience. Should you need any assistance along the way, our team is always happy to support you, contact us at <a href="mailto:info@palomo1953.com" class="font-bold text-[#294337] hover:underline">info@palomo1953.com</a>.</p>
+          </div>
+
+          <div class="space-y-6">
+            
+            <div>
+              <h5 class="font-bold text-gray-900 border-b border-gray-200 pb-1 mb-2 text-base">STEP 1 – Review the Price List</h5>
+              <p>Refer to the attached Price List for unit pricing and product details.</p>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-gray-900 border-b border-gray-200 pb-1 mb-2 text-base">STEP 2 – Select the Order Form(s)</h5>
+              <p class="mb-2">Please select the appropriate order form(s) according to the product category you wish to order. </p>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-gray-900 border-b border-gray-200 pb-1 mb-2 text-base">STEP 3 – Select Styles & Sizes</h5>
+              <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                <li>Each style includes its available size range.</li>
+                <li>Specify the quantity per size for each style you are ordering.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-gray-900 border-b border-gray-200 pb-1 mb-2 text-base">STEP 4 – Complete Billing & Shipping Information</h5>
+              <p class="mb-2">Please complete all required fields accurately:</p>
+              <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                <li><strong class="text-gray-800">Bill To:</strong> Company name, billing address, contact name, TAX ID, phone number, and email.</li>
+                <li><strong class="text-gray-800">Ship To:</strong> Shipping address, contact name, phone number, and email.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-gray-900 border-b border-gray-200 pb-1 mb-2 text-base">STEP 5 – Review Order Details</h5>
+              <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                <li>Double-check quantities, sizes, styles, and pricing.</li>
+                <li>Confirm all information is complete and accurate before submission.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-gray-900 border-b border-gray-200 pb-1 mb-2 text-base">STEP 6 – Additional Comments</h5>
+              <p class="mb-2">At the end of the PO, you may include any additional comments or special instructions, such as:</p>
+              <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                <li>Requested delivery dates</li>
+                <li>Shipping preferences</li>
+                <li>Special requirements or notes</li>
+              </ul>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-gray-900 border-b border-gray-200 pb-1 mb-2 text-base">STEP 7 – Submit Your Purchase Order</h5>
+              <p>Once completed, simply click the submit button at the bottom of the page so we can proceed with order confirmation. If you have any questions or need assistance, feel free to contact us.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+      <div *ngFor="let category of categories" class="mb-10 border border-gray-300 rounded-lg overflow-hidden shadow-sm">
+        
+        <div class="bg-[#294337] text-white p-4 flex justify-between items-center cursor-pointer hover:bg-[#1e3229] transition-colors" 
+             (click)="category.isExpanded = !category.isExpanded">
+          <div>
+            <h2 class="text-xl font-bold tracking-widest uppercase">{{ category.categoryName }}</h2>
+            <p class="text-sm text-gray-300">{{ category.description }}</p>
+          </div>
+          
+          <div class="transform transition-transform duration-300" [ngClass]="{'rotate-180': category.isExpanded}">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </div>
+        </div>
+
+        <div *ngIf="category.isExpanded" class="p-4 bg-gray-50 flex flex-col gap-6 border-t border-gray-300">
+          
+          <div class="flex justify-center mb-2">
+            <div class="inline-flex bg-gray-200 rounded-lg p-1">
+              <button (click)="category.activeView = 'list'"
+                      [ngClass]="category.activeView === 'list' ? 'bg-white shadow-sm text-[#294337]' : 'text-gray-500 hover:text-gray-700'"
+                      class="px-5 py-2 rounded-md text-sm font-bold transition-all">
+                Price List
+              </button>
+              <button (click)="category.activeView = 'form'"
+                      [ngClass]="category.activeView === 'form' ? 'bg-white shadow-sm text-[#294337]' : 'text-gray-500 hover:text-gray-700'"
+                      class="px-5 py-2 rounded-md text-sm font-bold transition-all">
+                Purchase Order Form
+              </button>
+            </div>
+          </div>
+
+          <ng-container *ngIf="category.activeView === 'list'">
+            <div *ngFor="let style of category.styles" class="bg-white border border-gray-200 rounded-lg p-5 shadow-sm flex flex-col sm:flex-row gap-5">
+              
+              <div class="relative w-24 flex flex-col items-center shrink-0">
+                <div class="relative w-24 h-24 rounded-md border border-gray-200 overflow-hidden group bg-gray-100 flex items-center justify-center">
+                  
+                  <img *ngIf="style.variants[getVariantIndex(category.categoryName, style.styleName)].imageUrl" 
+                       [src]="style.variants[getVariantIndex(category.categoryName, style.styleName)].imageUrl" 
+                       class="w-full h-full object-cover cursor-pointer hover:opacity-80 transition-opacity" 
+                       (click)="openModal(category.categoryName, style, getVariantIndex(category.categoryName, style.styleName))">
+                  
+                  <div *ngIf="!style.variants[getVariantIndex(category.categoryName, style.styleName)].imageUrl" 
+                       class="w-full h-full cursor-pointer flex items-center justify-center hover:bg-gray-200 transition-colors"
+                       (click)="openModal(category.categoryName, style, getVariantIndex(category.categoryName, style.styleName))">
+                    <span class="text-[10px] text-gray-400 text-center leading-tight">Palomo<br>1953</span>
+                  </div>
+                  
+                  <button *ngIf="style.variants.length > 1" (click)="prevVariant(category.categoryName, style.styleName, style.variants.length, $event)" 
+                          class="absolute left-0 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black text-white w-6 h-6 flex items-center justify-center rounded-r transition-colors">‹</button>
+                  <button *ngIf="style.variants.length > 1" (click)="nextVariant(category.categoryName, style.styleName, style.variants.length, $event)" 
+                          class="absolute right-0 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black text-white w-6 h-6 flex items-center justify-center rounded-l transition-colors">›</button>
+                </div>
+                <span class="text-[10px] font-bold text-gray-500 uppercase mt-2 text-center leading-tight px-1">
+                  {{ style.variants[getVariantIndex(category.categoryName, style.styleName)].colorName }}
+                </span>
+              </div>
+              
+              <div class="flex flex-col justify-center w-full">
+                <h3 class="text-xl leading-tight font-bold text-gray-800 mb-2">{{ style.styleName }}</h3>
+                
+                <div class="flex items-center gap-5 mb-4 pb-3 border-b border-gray-100">
+                  <p class="text-[#294337] font-bold text-base">Wholesale: ${{ style.price }} USD</p>
+                  <p *ngIf="style.retailPrice" class="text-gray-500 font-medium text-sm">Retail Price: ${{ style.retailPrice }} USD</p>
+                </div>
+                
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3 mt-2 w-full">
+                  <div *ngFor="let variant of style.variants" class="flex items-center gap-3">
+                    
+                    <div [style.backgroundColor]="variant.hexColor"
+                         [style.backgroundImage]="variant.swatchUrl ? 'url(' + variant.swatchUrl + ')' : null"
+                         class="w-6 h-6 rounded-full border border-gray-300 shadow-sm bg-cover bg-center shrink-0"
+                         [ngClass]="{'suede-texture': variant.isSuede && !variant.swatchUrl}">
+                    </div>
+                    
+                    <span class="text-sm font-medium text-gray-700 truncate" [title]="variant.colorName">{{ variant.colorName }}</span>
+                    
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngIf="category.activeView === 'form'">
+            <div *ngFor="let style of category.styles" class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+              <div class="flex gap-4">
+                
+                <div class="relative w-24 flex flex-col items-center shrink-0">
+                  <div class="relative w-24 h-24 rounded-md border border-gray-200 overflow-hidden group bg-gray-100 flex items-center justify-center">
+                    <img *ngIf="style.variants[getVariantIndex(category.categoryName, style.styleName)].imageUrl" 
+                         [src]="style.variants[getVariantIndex(category.categoryName, style.styleName)].imageUrl" 
+                         class="w-full h-full object-cover cursor-pointer hover:opacity-80 transition-opacity" 
+                         (click)="openModal(category.categoryName, style, getVariantIndex(category.categoryName, style.styleName))">
+                    
+                    <div *ngIf="!style.variants[getVariantIndex(category.categoryName, style.styleName)].imageUrl" 
+                         class="w-full h-full cursor-pointer flex items-center justify-center hover:bg-gray-200 transition-colors"
+                         (click)="openModal(category.categoryName, style, getVariantIndex(category.categoryName, style.styleName))">
+                      <span class="text-[10px] text-gray-400 text-center leading-tight">Palomo<br>1953</span>
+                    </div>
+                    
+                    <button *ngIf="style.variants.length > 1" (click)="prevVariant(category.categoryName, style.styleName, style.variants.length, $event)" 
+                            class="absolute left-0 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black text-white w-6 h-6 flex items-center justify-center rounded-r transition-colors">‹</button>
+                    <button *ngIf="style.variants.length > 1" (click)="nextVariant(category.categoryName, style.styleName, style.variants.length, $event)" 
+                            class="absolute right-0 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black text-white w-6 h-6 flex items-center justify-center rounded-l transition-colors">›</button>
+                  </div>
+                  <span class="text-[10px] font-bold text-gray-500 uppercase mt-2 text-center leading-tight px-1">
+                    {{ style.variants[getVariantIndex(category.categoryName, style.styleName)].colorName }}
+                  </span>
+                </div>
+                
+                <div class="flex flex-col justify-center">
+                  <h3 class="text-lg leading-tight font-bold text-gray-800 mb-0.5">{{ style.styleName }}</h3>
+                  <p *ngIf="style.description" class="text-xs text-gray-500 mb-2 leading-relaxed max-w-md italic">{{ style.description }}</p>
+                  <p class="text-gray-600 font-medium text-sm mb-3">${{ style.price }} USD / pair</p>
+                  
+                  <div class="flex flex-wrap gap-2">
+                    <div *ngFor="let variant of style.variants" 
+                         (click)="variant.selected = !variant.selected"
+                         [style.backgroundColor]="variant.hexColor"
+                         [style.backgroundImage]="variant.swatchUrl ? 'url(' + variant.swatchUrl + ')' : null"
+                         class="w-7 h-7 rounded-full border border-gray-300 shadow-sm cursor-pointer transition-all bg-cover bg-center"
+                         [ngClass]="{
+                           'ring-2 ring-offset-2 ring-[#294337]': variant.selected, 
+                           'suede-texture': variant.isSuede && !variant.swatchUrl
+                         }"
+                         [title]="variant.colorName">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-col gap-3">
+                <ng-container *ngFor="let variant of style.variants; let vIndex = index">
+                  <div *ngIf="variant.selected" class="bg-gray-50 border border-gray-200 rounded-md p-3">
+                    <div class="flex items-center justify-between mb-2">
+                      <h4 class="font-bold text-sm text-gray-700 uppercase tracking-wider">{{ variant.colorName }}</h4>
+                    </div>
+                    
+                    <div class="grid grid-cols-4 min-[400px]:grid-cols-6 gap-1.5">
+                      <div *ngFor="let sizeOpt of variant.sizes; let sIndex = index" class="border border-gray-300 bg-white rounded flex flex-col items-center justify-center p-1.5 shadow-sm">
+                        <span class="text-[11px] font-bold text-gray-500 leading-none mb-1.5">Sz {{ sizeOpt.size }}</span>
+                        <div class="flex items-center justify-between w-full">
+                          <button (click)="updateQty(variant, sIndex, -1)" class="w-6 h-6 bg-gray-100 hover:bg-gray-200 rounded flex items-center justify-center text-gray-600 font-bold leading-none transition-colors">-</button>
+                          <span class="text-xs font-bold text-gray-800">{{ sizeOpt.quantity }}</span>
+                          <button (click)="updateQty(variant, sIndex, 1)" class="w-6 h-6 bg-gray-100 hover:bg-gray-200 rounded flex items-center justify-center text-gray-600 font-bold leading-none transition-colors">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+
+            </div>
+          </ng-container>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-6 border border-[#294337] rounded-lg overflow-hidden bg-white shadow-sm">
+      
+      <div (click)="isSummaryOpen = !isSummaryOpen" class="p-4 bg-gray-50 flex justify-between items-center cursor-pointer hover:bg-gray-100 transition-colors">
+        <div>
+          <span class="text-lg font-bold text-gray-800">Order Summary</span>
+          <span class="text-sm font-medium text-[#294337] ml-2">({{ totalPairs }} pairs)</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-2xl font-bold text-[#294337]">${{ orderTotal | number:'1.2-2' }}</span>
+          <span class="text-gray-500 text-sm transform transition-transform duration-300" [ngClass]="{'rotate-180': isSummaryOpen}">▼</span>
+        </div>
+      </div>
+      
+      <div *ngIf="isSummaryOpen" class="p-4 border-t border-gray-200 bg-white">
+         <div *ngIf="orderSummaryItems.length === 0" class="text-gray-400 text-center py-4 text-sm italic">
+           No items selected yet.
+         </div>
+         
+         <div *ngFor="let item of orderSummaryItems" class="flex justify-between items-start py-3 border-b border-gray-100 last:border-0 last:pb-0">
+           <div class="pr-4">
+             <p class="font-bold text-gray-800 text-sm">{{ item.name }}</p>
+             <p class="text-xs text-gray-500 mt-1 leading-relaxed">{{ item.sizes }}</p>
+           </div>
+           <div class="text-right shrink-0">
+             <p class="font-bold text-[#294337] text-sm">${{ item.subtotal | number:'1.2-2' }}</p>
+             <p class="text-[10px] text-gray-400 mt-1">Qty: {{ item.qty }}</p>
+           </div>
+         </div>
+      </div>
+    </div>
+
+    <div class="mb-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <div class="bg-gray-50 p-5 rounded-lg border border-gray-200 shadow-sm">
+          <h2 class="text-xl font-bold mb-4 text-[#294337] border-b border-gray-300 pb-2">Billing Information</h2>
+          <div class="flex flex-col gap-3">
+            <input type="text" [(ngModel)]="customer.billingCompany" placeholder="Company Name *" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none transition-shadow">
+            <input type="email" [(ngModel)]="customer.billingEmail" placeholder="Contact Email *" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none transition-shadow">
+            <input type="text" [(ngModel)]="customer.billingPhone" placeholder="Contact Phone *" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none transition-shadow">
+            <input type="text" [(ngModel)]="customer.taxId" placeholder="TAX ID *" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none transition-shadow">
+            <textarea [(ngModel)]="customer.billingAddress" placeholder="Billing Address *" rows="3" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none transition-shadow"></textarea>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 p-5 rounded-lg border border-gray-200 shadow-sm">
+          <div class="flex justify-between items-center mb-4 border-b border-gray-300 pb-2">
+            <h2 class="text-xl font-bold text-[#294337]">Shipping Information</h2>
+            
+            <label class="flex items-center gap-2 text-sm font-bold text-gray-700 cursor-pointer hover:text-[#294337] transition-colors">
+              <input type="checkbox" [(ngModel)]="customer.sameAsBilling" class="w-4 h-4 accent-[#294337] cursor-pointer">
+              Same as Billing
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <ng-container *ngIf="!customer.sameAsBilling">
+              <input type="text" [(ngModel)]="customer.shippingCompany" placeholder="Shipping Company Name *" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none">
+              <input type="email" [(ngModel)]="customer.shippingEmail" placeholder="Shipping Contact Email *" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none">
+              <input type="text" [(ngModel)]="customer.shippingPhone" placeholder="Shipping Contact Phone *" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none">
+              <textarea [(ngModel)]="customer.shippingAddress" placeholder="Shipping Address *" rows="3" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none"></textarea>
+            </ng-container>
+
+            <textarea [(ngModel)]="customer.deliveryDetails" placeholder="Delivery Details / Instructions" [rows]="customer.sameAsBilling ? 5 : 2" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none transition-all"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 bg-white p-5 rounded-lg border border-[#294337] shadow-sm">
+        <h3 class="text-lg font-bold mb-4 text-[#294337] border-b border-gray-200 pb-2">Order Preferences</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">Earliest Delivery Date</label>
+              <input type="date" [(ngModel)]="customer.earliestDelivery" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none text-gray-700">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">Latest Delivery Date</label>
+              <input type="date" [(ngModel)]="customer.latestDelivery" class="w-full p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none text-gray-700">
+            </div>
+          </div>
+          
+          <div class="flex flex-col h-full">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">Additional Comments</label>
+            <textarea [(ngModel)]="customer.additionalComments" placeholder="Any extra requirements or special packaging notes?" class="w-full h-full min-h-[100px] p-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#294337] outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <button (click)="submitOrder()" [disabled]="isLoading" 
+            class="w-full bg-[#294337] text-white font-bold py-4 rounded hover:opacity-90 transition disabled:bg-gray-400 disabled:cursor-not-allowed">
+      {{ isLoading ? 'PROCESSING...' : 'SUBMIT PURCHASE ORDER' }}
+    </button>
+    
+  </div>
+
+  
+
+  <div class="mt-12 mb-4 text-center">
+      <p class="text-xs text-gray-400">
+        Designed & Developed by 
+        <a href="https://eldonchambas.github.io/PersonalWebsiteEnglishRodrigoAvila/" target="_blank" rel="noopener noreferrer" class="font-semibold text-gray-500 hover:text-[#294337] transition-colors">
+          Rodrigo Ávila
+        </a>
+      </p>
+    </div>
+</div>
+
+<div *ngIf="isModalOpen && modalData.style" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4 backdrop-blur-sm" (click)="closeModal()">
+  <div class="relative w-full max-w-2xl flex flex-col items-center justify-center" (click)="$event.stopPropagation()">
+    
+    <button (click)="closeModal()" class="absolute -top-12 right-0 md:-right-10 text-white text-4xl hover:text-gray-300 font-bold z-50">&times;</button>
+    
+    <div class="relative w-full flex items-center justify-center group">
+      
+      <button *ngIf="modalData.style.variants.length > 1" (click)="modalPrev($event)" 
+              class="absolute left-0 md:-left-12 z-50 text-white text-6xl px-3 py-6 hover:scale-110 transition-transform drop-shadow-lg">&lsaquo;</button>
+      
+      <img *ngIf="modalData.style.variants[modalData.currentIndex].imageUrl" 
+           [src]="modalData.style.variants[modalData.currentIndex].imageUrl" 
+           class="max-h-[75vh] max-w-full object-contain rounded-lg shadow-2xl">
+           
+      <div *ngIf="!modalData.style.variants[modalData.currentIndex].imageUrl" 
+           class="w-64 h-64 bg-gray-200 flex items-center justify-center rounded-lg shadow-2xl">
+         <span class="text-gray-500 font-bold text-2xl">Palomo 1953</span>
+      </div>
+
+      <button *ngIf="modalData.style.variants.length > 1" (click)="modalNext($event)" 
+              class="absolute right-0 md:-right-12 z-50 text-white text-6xl px-3 py-6 hover:scale-110 transition-transform drop-shadow-lg">&rsaquo;</button>
+              
+    </div>
+
+    <div class="mt-6 text-center">
+      <h3 class="text-white text-3xl font-bold tracking-widest uppercase drop-shadow-md">
+        {{ modalData.style.variants[modalData.currentIndex].colorName }}
+      </h3>
+      <p class="text-gray-300 text-lg mt-2 tracking-wide">{{ modalData.style.styleName }}</p>
+    </div>
+
+  </div>
+</div>
+
+<button (click)="openCartModal()" 
+        class="fixed top-6 right-6 z-40 bg-[#294337] text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 hover:bg-gray-800 transition-all group border-2 border-white">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+  </svg>
+  
+  <span class="absolute -top-2 -right-2 bg-red-500 text-white text-[11px] font-bold min-w-[24px] h-6 px-1 flex items-center justify-center rounded-full border-2 border-white shadow-sm">
+    {{ totalPairs }}
+  </span>
+</button>
+
+<div *ngIf="isCartModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 p-4 backdrop-blur-sm" (click)="closeCartModal()">
+  <div class="relative w-full max-w-lg bg-white rounded-xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden" (click)="$event.stopPropagation()">
+    
+    <div class="p-5 border-b border-gray-200 flex justify-between items-center bg-gray-50">
+      <div class="flex items-center gap-2">
+        <h2 class="text-xl font-bold text-gray-800">Your Cart</h2>
+        <span class="bg-[#294337] text-white text-xs px-2 py-1 rounded-full font-bold">{{ totalPairs }} pairs</span>
+      </div>
+      <button (click)="closeCartModal()" class="text-gray-400 hover:text-gray-600 text-3xl font-bold leading-none transition-colors">&times;</button>
+    </div>
+    
+    <div class="p-5 overflow-y-auto flex-1 bg-white">
+      <div *ngIf="orderSummaryItems.length === 0" class="text-gray-400 text-center py-8 text-sm italic">
+        Your cart is empty.
+      </div>
+       
+      <div *ngFor="let item of orderSummaryItems" class="flex justify-between items-start py-4 border-b border-gray-100 last:border-0 last:pb-0">
+        <div class="pr-4">
+          <p class="font-bold text-gray-800 text-sm md:text-base">{{ item.name }}</p>
+          <p class="text-xs text-gray-500 mt-1.5 leading-relaxed bg-gray-50 inline-block p-1.5 rounded">{{ item.sizes }}</p>
+        </div>
+        <div class="text-right shrink-0 flex flex-col justify-between">
+          <p class="font-bold text-[#294337] text-base">${{ item.subtotal | number:'1.2-2' }}</p>
+          <p class="text-[11px] font-semibold text-gray-400 mt-2">Qty: {{ item.qty }}</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="p-5 border-t border-gray-200 bg-gray-50 flex justify-between items-center">
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Estimated Total</span>
+        <span class="text-2xl font-bold text-[#294337]">${{ orderTotal | number:'1.2-2' }}</span>
+      </div>
+      <button (click)="closeCartModal()" class="bg-[#294337] text-white px-6 py-2.5 rounded hover:bg-gray-800 transition-colors font-bold text-sm shadow-md">
+        CONTINUE
+      </button>
+    </div>
+
+  </div>
+</div>
